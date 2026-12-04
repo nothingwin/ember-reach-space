@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER REACH — Seven Star Systems, Twelve Planets, Eighteen Ship Upgrades</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud" class="hud" hidden>
+    <div class="hud-left">
+      <span class="hud-title">EMBER REACH</span>
+      <span id="hud-system" class="hud-chip">—</span>
+      <span id="hud-day" class="hud-chip">SOL 1</span>
+    </div>
+    <div class="hud-mid">
+      <span class="res" id="res-credits" title="Credits">CR 0</span>
+      <span class="res" id="res-fuel" title="Fuel">FUEL 0</span>
+      <span class="res" id="res-aether" title="Aether crystal">AETHER 0</span>
+      <span class="res" id="res-helium" title="Helium-3">HE-3 0</span>
+      <span class="res" id="res-xeno" title="Xenometal">XENO 0</span>
+      <span class="res" id="res-bio" title="Bio sample">BIO 0</span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-hull" class="hud-chip">HULL 100%</span>
+      <button id="btn-mute" type="button" title="Mute (M)">SOUND ON</button>
+      <button id="btn-help" type="button" title="How to play (H)">?</button>
+    </div>
+  </div>
+  <div id="log" class="log" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <div id="overlay" class="overlay" hidden></div>
+</div>
+<script type="module" src="js/boot.js"></script>
+</body>
+</html>

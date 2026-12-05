@@ -1,18 +1,19 @@
 // ui/endcards.js — expedition results, game-over and victory cards.
-export function resultsHtml({ title, score, grade, credits, resources, discoveries, systemsMapped, planetsVisited, bestScore, endless }) {
+export function resultsHtml({ title, score, grade, credits, resources, discoveries, systemsMapped, planetsVisited, bestScore, endless, anomaliesFound = 0, upgradesOwned = 0, solDay = 0, hullPct = 0 }) {
   const disc = discoveries.length
-    ? discoveries.map((d) => `<tr><td>${d.name}</td><td>+${d.points}</td></tr>`).join('')
-    : '<tr><td>No discoveries logged</td><td>—</td></tr>';
+    ? discoveries.map((d) => `<div class="disc"><span>${d.name}</span><b>+${d.points}</b></div>`).join('')
+    : '<div class="disc"><span>No discoveries logged</span><b>—</b></div>';
   return `
     <h1>${title}</h1>
     <p class="big">SCORE ${score} &nbsp;·&nbsp; GRADE ${grade}</p>
     <p>Best run: ${bestScore} · Credits earned: ${credits} · Resources banked: ${resources}</p>
     <table>
-      <tr><th>SYSTEMS MAPPED</th><td>${systemsMapped} / 7</td></tr>
-      <tr><th>PLANETS VISITED</th><td>${planetsVisited} / 12</td></tr>
+      <tr><th>SYSTEMS MAPPED</th><td>${systemsMapped} / 7</td><th>ANOMALIES RESOLVED</th><td>${anomaliesFound} / 5</td></tr>
+      <tr><th>PLANETS VISITED</th><td>${planetsVisited} / 12</td><th>UPGRADES INSTALLED</th><td>${upgradesOwned} / 18</td></tr>
+      <tr><th>EXPEDITION LENGTH</th><td>SOL ${solDay}</td><th>HULL REMAINING</th><td>${hullPct}%</td></tr>
     </table>
-    <h2>DISCOVERIES</h2>
-    <table><tr><th>FIND</th><th>PTS</th></tr>${disc}</table>
+    <h2>DISCOVERIES — ${discoveries.length} LOGGED</h2>
+    <div class="disc-grid">${disc}</div>
     ${endless ? '<p>Endless mode unlocked — keep flying, Captain.</p>' : ''}
     <button data-act="again">NEW EXPEDITION</button>
     ${endless ? '<button data-act="endless">KEEP FLYING (ENDLESS)</button>' : ''}

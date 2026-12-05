@@ -32,6 +32,10 @@ function seedProgress(game) {
     { id: 'd3', name: 'Living Planet Tissue', points: 400 },
     { id: 'd4', name: 'Prime-Number Signal', points: 200 },
     { id: 'd5', name: 'Fingerprint Crater', points: 150 },
+    { id: 'd6', name: 'Echo Station Black Box', points: 350 },
+    { id: 'd7', name: 'Singing Dunes Recording', points: 180 },
+    { id: 'd8', name: "Halcyon Captain's Log", points: 220 },
+    { id: 'd9', name: 'Living Reef Sample', points: 260 },
   ];
   for (const id of ['ember', 'cinder', 'hollow', 'tide']) {
     const s = game.galaxy.systems.find((x) => x.id === id);
@@ -41,7 +45,7 @@ function seedProgress(game) {
     const p = game.galaxy.planets.find((x) => x.id === id);
     if (p) p.visited = true;
   }
-  for (const id of ['ion1', 'shield1', 'cargo1', 'tank1', 'sensor1', 'drill1', 'burner', 'shield2']) {
+  for (const id of ['ion1', 'ion2', 'shield1', 'shield2', 'shield3', 'cargo1', 'cargo2', 'tank1', 'tank2', 'sensor1', 'sensor2', 'drill1', 'burner']) {
     game.upgrades.owned.add(id);
   }
 }
@@ -81,7 +85,8 @@ export function stageShot(game, n) {
     for (const p of game.galaxy.planets) p.visited = true;
     game.screen = 'end';
     game.exp.status = 'victory';
-    game.exp.score = 12480;
+    game.exp.score = 16850;
+    game.exp.anomaliesFound = 5;
     game.exp.grade = 'S';
     game.showEnd('victory');
   }

@@ -150,6 +150,8 @@ function showEnd(status) {
     discoveries: game.exp.discoveries, systemsMapped: systemsMapped(game.galaxy),
     planetsVisited: planetsVisited(game.galaxy), bestScore: save.bestScore,
     endless: save.endlessUnlocked,
+    anomaliesFound: game.exp.anomaliesFound, upgradesOwned: game.upgrades.owned.size,
+    solDay: game.exp.day, hullPct: Math.max(0, Math.round((game.wallet.hull / game.wallet.hullMax) * 100)),
   }));
   if (isVictory) sfx.victory(); else sfx.gameover();
 }
@@ -470,10 +472,10 @@ function render() {
   if (game.screen === 'surface' && game.surface) {
     drawSurface(ctx, game.surface, game.t, game.surfacePlanet.hazardLevel);
     // Surface status bar (center-bottom: the discovery log covers the bottom-left).
-    panel(ctx, 400, 700, 560, 64);
-    text(ctx, game.surfacePlanet.name + ' — ' + game.surfacePlanet.hazard, 416, 720, { size: 15, bold: true });
+    panel(ctx, 486, 700, 486, 64);
+    text(ctx, game.surfacePlanet.name + ' — ' + game.surfacePlanet.hazard, 502, 720, { size: 15, bold: true });
     const nodesLeft = game.surface.nodes.filter((n) => !n.taken).length;
-    text(ctx, 'NODES LEFT: ' + nodesLeft + '   ·   HAZARD TIMER: ' + Math.max(0, Math.ceil(game.surfaceTimer)) + 's   ·   [E] LIFT OFF', 416, 746, { size: 13, color: '#9aa8c7' });
+    text(ctx, 'NODES LEFT: ' + nodesLeft + '   ·   HAZARD TIMER: ' + Math.max(0, Math.ceil(game.surfaceTimer)) + 's   ·   [E] LIFT OFF', 502, 746, { size: 13, color: '#9aa8c7' });
     text(ctx, 'CARGO ' + (game.wallet.cargoMax - cargoFree(game.wallet)) + '/' + game.wallet.cargoMax, 1080, 720, { size: 13, color: '#ffd166', align: 'right', bold: true });
     text(ctx, 'HULL ' + Math.floor(game.wallet.hull) + '%', 1080, 746, { size: 13, color: '#7dff9e', align: 'right' });
     drawMinimap(ctx, game.galaxy);

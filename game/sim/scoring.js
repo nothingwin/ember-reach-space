@@ -1,17 +1,24 @@
-// sim/scoring.js — score breakdown shown on the expedition results card.
-import { resourceValue } from './economy.js';
-import { systemsMapped, planetsVisited } from './galaxy.js';
-export function scoreBreakdown(exp, wallet, galaxy, stats) {
-  const mapped = systemsMapped(galaxy);
-  const visited = planetsVisited(galaxy);
-  const resValue = resourceValue(wallet, stats.bioValue);
-  return [
-    { label: 'Discoveries', value: exp.score },
-    { label: 'Systems mapped (' + mapped + ' × 400)', value: mapped * 400 },
-    { label: 'Planets visited (' + visited + ' × 250)', value: visited * 250 },
-    { label: 'Anomalies (' + exp.anomaliesFound + ' × 150)', value: exp.anomaliesFound * 150 },
-    { label: 'Resources banked', value: resValue },
-    { label: 'Credits', value: wallet.credits },
-  ];
+// scoring.js — expedition score and grade. Discoveries and charting are
+// worth more than raw credits: the Guild pays for the map, not the cargo.
+export function computeScore(G) {
+  const chartBonus = 1 + G.stats.chartBonus;
+  const parts = {
+    credits: Math.round(G.stats.creditsEarned * 0.6),
+    discoveries: G.discoveries.length * 240,
+    charted: Object.keys(G.chartedSystems).length * 900 * chartBonus,
+    surveys: Math.round(Object.values(G.surveyed).reduce((a, b) => a + b, 0) * 6),
+    contracts: G.completedContracts.length * 350,
+    anomalies: G.stats.anomaliesResolved * 180,
+    resources: Math.round(Object.values(G.resources).reduce((a, b) => a + b, 0) * 12),
+    daysBonus: Math.max(0, 600 - G.day * 12),
+  };
+  const total = Object.values(parts).reduce((a, b) => a + b, 0);
+  return { parts, total };
 }
-export function totalScore(breakdown) { return breakdown.reduce((s, r) => s + r.value, 0); }
+export function gradeFor(score) {
+  if (score >= 14000) return 'S';
+  if (score >= 10500) return 'A';
+  if (score >= 7500) return 'B';
+  if (score >= 4500) return 'C';
+  return 'D';
+}

@@ -1,19 +1,14 @@
-// engine/events.js — tiny event bus for game moments (discovery, damage, sale).
-export class EventBus {
-  constructor() { this.handlers = new Map(); }
-  on(event, fn) {
-    if (!this.handlers.has(event)) this.handlers.set(event, []);
-    this.handlers.get(event).push(fn);
-  }
-  emit(event, payload) {
-    for (const fn of this.handlers.get(event) || []) fn(payload);
-  }
+// events.js — minimal pub/sub bus so sim systems can announce discoveries,
+// contract progress and anomalies without importing the UI layer.
+export function makeBus() {
+  const handlers = new Map();
+  return {
+    on(name, fn) {
+      if (!handlers.has(name)) handlers.set(name, []);
+      handlers.get(name).push(fn);
+    },
+    emit(name, payload) {
+      for (const fn of handlers.get(name) || []) fn(payload);
+    },
+  };
 }
-export const EVENTS = {
-  DISCOVERY: 'discovery',
-  DAMAGE: 'damage',
-  HARVEST: 'harvest',
-  SALE: 'sale',
-  TRAVEL: 'travel',
-  ANOMALY: 'anomaly',
-};

@@ -1,26 +1,23 @@
-// engine/utils.js — small shared helpers for EMBER REACH.
-export function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
-export function lerp(a, b, t) { return a + (b - a) * t; }
-export function dist(ax, ay, bx, by) { return Math.hypot(bx - ax, by - ay); }
-export function angleTo(ax, ay, bx, by) { return Math.atan2(by - ay, bx - ax); }
-export function fmt(n) {
-  if (n >= 100000) return (n / 1000).toFixed(1) + 'k';
-  return String(Math.floor(n));
+// utils.js — small numeric and formatting helpers shared everywhere.
+export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+export const fmt = (n) => Math.floor(n).toLocaleString('en-US');
+export function angleLerp(a, b, t) {
+  let d = (b - a) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return a + d * t;
 }
-export function fmtCredits(n) { return fmt(n) + ' CR'; }
-export function pad2(n) { return String(n).padStart(2, '0'); }
-export function pickWeighted(rng, entries) {
-  let total = 0;
-  for (const [, w] of entries) total += w;
-  let roll = rng() * total;
-  for (const [v, w] of entries) { roll -= w; if (roll <= 0) return v; }
-  return entries[entries.length - 1][0];
-}
-export function hashString(s) {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-export function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export function wrapText(ctx, text, maxWidth) {
+  const words = String(text).split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const trial = line ? line + ' ' + w : w;
+    if (ctx.measureText(trial).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = trial;
+  }
+  if (line) lines.push(line);
+  return lines;
 }
